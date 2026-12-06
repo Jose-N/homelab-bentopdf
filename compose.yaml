@@ -1,0 +1,14 @@
+services:
+  bentopdf:
+    image: bentopdf/bentopdf:latest
+    container_name: bentopdf
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.bentopdf.rule=Host(`bentopdf.internal.darkfleetlabs.com`)"
+      - "traefik.http.routers.bentopdf.entrypoints=websecure"
+      - "traefik.http.routers.bentopdf.tls=true"
+      - "traefik.http.routers.bentopdf.tls.certresolver=cloudflare"
+      - "traefik.http.routers.bentopdf.service=bentopdf"
+      - "traefik.http.services.bentopdf.loadbalancer.server.port=3000"
+    restart: unless-stopped
