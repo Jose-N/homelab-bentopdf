@@ -10,5 +10,5 @@ services:
       - "traefik.http.routers.bentopdf.tls=true"
       - "traefik.http.routers.bentopdf.tls.certresolver=cloudflare"
       - "traefik.http.routers.bentopdf.service=bentopdf"
-      - "traefik.http.services.bentopdf.loadbalancer.server.port=3000"
+      - "traefik.http.services.bentopdf.loadbalancer.server.port=80"
     restart: unless-stopped
